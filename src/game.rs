@@ -8,11 +8,15 @@
 fn play_turn(state: &mut GameState) -> Result<(), GameOver> {
     /// Clean up the state (set everything to 0 if negative)
     /// Apply doctors bill if needed
+    if apply_doctor_bill == Err(GameOver::CantAffordDoctor){
+	println!("YOU CAN'T AFFORD A DOCTOR");
+	return Err(GameOver::CantAffordDoctor);
+	}
     /// Print the current status
-
+    print_status_table(&GameState)
 
     /// Get the new turn choice, then run that choice
-
+    turn_menu(&state)
 
     /// Get the new eating level
     /// Calculate mileage for this turn
@@ -32,7 +36,11 @@ fn play_turn(state: &mut GameState) -> Result<(), GameOver> {
 
 /// Plays one whole game.
 pub fn run() {
-    /// Needs to show the instructions, get the shooting skill,
+
+    let mut GameState = purchase_supplies(get_shooting_skill_level)
+loop{     
+}
+/// Needs to show the instructions, get the shooting skill,
     /// starting purchases, then the game loop, running each turn
 
     /// It should run a new turn until either a game over is encountered, or mileage has reached 2040
