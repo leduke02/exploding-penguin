@@ -15,8 +15,8 @@ mod travel;
 mod events;
 mod rng;
 mod types;
+mod game;
 
 fn main() {
-    println!("THE OREGON TRAIL");
-    println!("Starter project: write your part, then wire the parts together here.");
+    game::run();
 }
