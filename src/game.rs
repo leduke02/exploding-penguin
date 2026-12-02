@@ -9,13 +9,10 @@ use crate::setup::{get_shooting_skill_level,purchase_supplies,advance_turn_date,
 use crate::fort_hunting::turn_menu;
 use crate::travel::{choose_eating_level,calculate_daily_mileage,resolve_rider_encounter};
 use crate::travel::Hostility;
-use crate::events::{cross_mountains,apply_event, roll_random_event};
+use crate::events::{cross_mountains,apply_event, roll_random_event, resolve_ending, arrive_at_oregon_city};
 use crate::types::{GameState, GameOver};
+
 pub fn play_turn(state: &mut GameState) -> Result<(), GameOver> {
-    let turn_date = advance_turn_date(state);
-    if turn_date != Ok(()){
-	return turn_date
-    }
     let d_bill = apply_doctor_bill(state);
     if d_bill != Ok(()){
 	return d_bill
@@ -45,22 +42,26 @@ pub fn play_turn(state: &mut GameState) -> Result<(), GameOver> {
 /// Plays one whole game.
 pub fn run() {
 
-    let state: GameState = purchase_supplies(get_shooting_skill_level());
+    let mut state: GameState = purchase_supplies(get_shooting_skill_level());
 loop{     
+let turn = play_turn(&mut state);
+match turn{
+Ok(()) => continue,
+Err(cause) =>{ resolve_ending(&mut state, cause);
+		return
+},
 }
-/// Needs to show the instructions, get the shooting skill,
-    /// starting purchases, then the game loop, running each turn
-
-    /// It should run a new turn until either a game over is encountered, or mileage has reached 2040
-
-
-    /// LOOP
-    ///    IF Err(cause) <-- play_turn(REF MUT state) THEN
-    ///        resolve_ending(REF state, cause)
-    ///        RETURN
-    ///    IF state.milage GREATER OR EQUAL TO 2040 THEN
-    ///        arrive_at_oregon_city(REF MUT state)
-    ///    IF Err(cause) <-- advance_turn_date(REF MUT state) THEN
-    ///        resolve_ending(REF state, cause)
-println!("uui");
+if state.mileage >= 2040.0{
+arrive_at_oregon_city(&mut state);
+return
+}else{     
+let turn_date = advance_turn_date(&mut state);
+match turn_date{
+Ok(()) => continue,
+Err(cause) => {resolve_ending(&mut state,cause);
+return
+},
+}
+}
+}
 }
