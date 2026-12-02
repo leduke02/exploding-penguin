@@ -36,10 +36,10 @@ pub fn get_shooting_skill_level() -> f64 {
     println!("HOW GOOD A SHOT ARE YOU WITH YOUR RIFLE?");
     println!("  (1) ACE MARKSMAN,  (2) GOOD SHOT,  (3) FAIR TO MIDDLIN'");
     println!("  (4) NEED MORE PRACTICE,  (5) SHAKY KNEES");
-    println!("ENTER ONE OF THE ABOVE -- THE BETTER YOU CLAIM YOU ARE, THE");
-    println!("FASTER YOU'LL HAVE TO BE WITH YOUR GUN TO BE SUCCESSFUL.");
- 
-    let skill = io::ask_number();
+    
+    let skill = io::ask_number(
+        "ENTER ONE OF THE ABOVE -- THE BETTER YOU CLAIM YOU ARE, THE\nFASTER YOU'LL HAVE TO BE WITH YOUR GUN TO BE SUCCESSFUL.\n",
+    );
  
     // Silent: no error message, no re-prompt. 5 or below (including 0 and
     // negatives) passes through unchanged.
@@ -57,8 +57,7 @@ pub fn purchase_supplies(skill_level: f64) -> GameState {
     let (oxen, food, ammo, clothing, misc) = 'buying: loop {
         // --- Oxen: must be between $200 and $300 ---
         let oxen = loop {
-            println!("HOW MUCH DO YOU WANT TO SPEND ON YOUR OXEN TEAM");
-            let v = io::ask_number();
+            let v = io::ask_number("HOW MUCH DO YOU WANT TO SPEND ON YOUR OXEN TEAM");
             if v < 200.0 {
                 println!("NOT ENOUGH");
             } else if v > 300.0 {
@@ -70,8 +69,7 @@ pub fn purchase_supplies(skill_level: f64) -> GameState {
  
         // --- Food ---
         let food = loop {
-            println!("HOW MUCH DO YOU WANT TO SPEND ON FOOD");
-            let v = io::ask_number();
+            let v = io::ask_number("HOW MUCH DO YOU WANT TO SPEND ON FOOD");
             if v < 0.0 {
                 println!("IMPOSSIBLE");
             } else {
@@ -81,8 +79,7 @@ pub fn purchase_supplies(skill_level: f64) -> GameState {
  
         // --- Ammunition ---
         let ammo = loop {
-            println!("HOW MUCH DO YOU WANT TO SPEND ON AMMUNITION");
-            let v = io::ask_number();
+            let v = io::ask_number("HOW MUCH DO YOU WANT TO SPEND ON AMMUNITION");
             if v < 0.0 {
                 println!("IMPOSSIBLE");
             } else {
@@ -92,8 +89,7 @@ pub fn purchase_supplies(skill_level: f64) -> GameState {
  
         // --- Clothing ---
         let clothing = loop {
-            println!("HOW MUCH DO YOU WANT TO SPEND ON CLOTHING");
-            let v = io::ask_number();
+            let v = io::ask_number("HOW MUCH DO YOU WANT TO SPEND ON CLOTHING");
             if v < 0.0 {
                 println!("IMPOSSIBLE");
             } else {
@@ -103,8 +99,7 @@ pub fn purchase_supplies(skill_level: f64) -> GameState {
  
         // --- Miscellaneous supplies ---
         let misc = loop {
-            println!("HOW MUCH DO YOU WANT TO SPEND ON MISCELLANEOUS SUPPLIES");
-            let v = io::ask_number();
+            let v = io::ask_number("HOW MUCH DO YOU WANT TO SPEND ON MISCELLANEOUS SUPPLIES");
             if v < 0.0 {
                 println!("IMPOSSIBLE");
             } else {
@@ -186,12 +181,12 @@ pub fn print_status_table(state: &mut GameState) {
     state.mileage = state.mileage.floor();
     state.turn_start_mileage = state.mileage;
  
-    if state.mountain_crossed {
-        println!("TOTAL MILEAGE IS 950");
-        state.mountain_crossed = false;
-    } else {
-        println!("TOTAL MILEAGE IS {}", state.mileage);
-    }
+    if state.force_display_950 {
+    println!("TOTAL MILEAGE IS 950");
+    state.force_display_950 = false;
+} else {
+    println!("TOTAL MILEAGE IS {}", state.mileage);
+}
  
     println!("FOOD\tBULLETS\tCLOTHING\tMISC. SUPP.\tCASH");
     println!(
