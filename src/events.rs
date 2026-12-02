@@ -15,7 +15,7 @@ pub fn roll_random_event() -> EventKind {
     event_from_roll(roll)
 }
 
-fn event_from_roll(roll: i32) -> EventKind {
+pub fn event_from_roll(roll: i32) -> EventKind {
     if roll < 6 {
         EventKind::WagonBreakdown      // 1
     } else if roll < 11 {
