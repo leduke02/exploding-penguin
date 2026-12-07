@@ -99,15 +99,14 @@ pub fn go_hunting(state: &mut GameState){
 pub fn shooting_challenge(skill_level: f64) -> f64 {
     let gun_word = ["bang", "blam", "pow", "wham"];
     let roll = (rnd() * gun_word.len() as f64).floor() as usize;
-    let score: f64;
+    let mut score: f64;
     println!("Type: {}", gun_word[roll]); 
     let initial_time = Instant::now();
     let player_input = read_line();
-    if player_input == gun_word[roll]{
 	let time: Duration = initial_time.elapsed();
 	let time_sec: f64 = time.as_secs_f64();  
 	score = time_sec/skill_level;
-    }else{
+    if score > 9.0 || player_input != gun_word[roll]{
 	score = 9.0;
     }
 score
