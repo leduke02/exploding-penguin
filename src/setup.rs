@@ -69,6 +69,7 @@ pub fn purchase_supplies(skill_level: f64) -> GameState {
     println!("IF YOU SPEND MORE THAN $700, YOU'LL HAVE TO BUY AGAIN.");
     println!();
 
+        // ... your existing code stays as it is
     let (oxen, food, ammo, clothing, misc) = 'buying: loop {
         // --- Oxen: must be between $200 and $300 ---
         let oxen = loop {
