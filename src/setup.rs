@@ -54,6 +54,23 @@ pub fn get_shooting_skill_level() -> f64 {
 ///
 /// Skeleton returns a generic, plausible starting state so other parts can be tested.
 pub fn purchase_supplies(skill_level: f64) -> GameState {
+    println!("YOU HAVE $700 TO SPEND ON SUPPLIES FOR THE TRIP.");
+    println!("YOU NEED TO BUY:");
+    println!("  OXEN -- SPEND BETWEEN $200 AND $300 ON YOUR TEAM.");
+    println!("          THE MORE YOU SPEND, THE FASTER YOU'LL GO.");
+    println!("  FOOD -- YOUR FAMILY NEEDS TO EAT EVERY DAY OF THE TRIP.");
+    println!("  AMMUNITION -- $1 BUYS 50 BULLETS. YOU'LL NEED THEM");
+    println!("          FOR HUNTING AND FOR DEFENDING YOURSELF.");
+    println!("  CLOTHING -- IMPORTANT FOR THE COLD WEATHER IN THE MOUNTAINS.");
+    println!("  MISCELLANEOUS SUPPLIES -- MEDICINE AND REPAIR PARTS");
+    println!("          FOR SICKNESS AND EMERGENCIES.");
+    println!("YOU DON'T HAVE TO SPEND IT ALL. ANY MONEY YOU KEEP IS");
+    println!("CASH YOU CAN USE LATER ON THE TRAIL.");
+    println!("IF YOU SPEND MORE THAN $700, YOU'LL HAVE TO BUY AGAIN.");
+    println!();
+
+    let (oxen, food, ammo, clothing, misc) = 'buying: loop {
+        // ... your existing code stays as it is
     let (oxen, food, ammo, clothing, misc) = 'buying: loop {
         // --- Oxen: must be between $200 and $300 ---
         let oxen = loop {
