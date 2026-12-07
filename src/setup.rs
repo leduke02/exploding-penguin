@@ -70,8 +70,6 @@ pub fn purchase_supplies(skill_level: f64) -> GameState {
     println!();
 
     let (oxen, food, ammo, clothing, misc) = 'buying: loop {
-        // ... your existing code stays as it is
-    let (oxen, food, ammo, clothing, misc) = 'buying: loop {
         // --- Oxen: must be between $200 and $300 ---
         let oxen = loop {
             let v = io::ask_number("HOW MUCH DO YOU WANT TO SPEND ON YOUR OXEN TEAM");
