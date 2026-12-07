@@ -5,25 +5,25 @@
 //! signature unless your team and instructor agree to change it.
 use std::time::{Duration, Instant};
 use crate::types::{GameState, TurnChoice};
-use crate::io::{read_line, ask_number, fmt_num,};
+use crate::io::{read_line, ask_number};
 use crate::rng::rnd;
 /// Shows the right turn menu (fort or no fort), settles a valid, affordable choice, flips
 /// `fort_available_next_turn`, and returns the choice.
 ///
 /// Skeleton returns `TurnChoice::Continue`.
 pub fn turn_menu(state: &mut GameState) -> TurnChoice {
-    let mut player_input: i32 = 0;
+    let mut player_input: f64 = 0.0;
     if state.fort_available_next_turn{
 	println!("DO YOU WANT TO (1) STOP AT THE NEXT FORT, (2) HUNT, OR (3) CONTINUE");	 
 	state.fort_available_next_turn = false;   
         loop{	    
-            if player_input < 1{
-	        player_input = fmt_num(ask_number("")).parse::<i32>().expect("REASON");
+            if player_input < 1.0{
+	        player_input = ask_number("");
             }else{break;} 	
         }    
-        if player_input == 1{
+        if player_input == 1.0{
 	    return TurnChoice::StopAtFort;
-        }else if player_input == 2{
+        }else if player_input == 2.0{
 	    return TurnChoice::Hunt;
         }else{
 	    return TurnChoice::Continue;    
@@ -32,11 +32,11 @@ pub fn turn_menu(state: &mut GameState) -> TurnChoice {
     	println!("DO YOU WANT TO (1) HUNT, OR (2) CONTINUE");
 	state.fort_available_next_turn = true;
         loop{	    
-            if player_input < 1{
-	        player_input = fmt_num(ask_number("")).parse::<i32>().expect("REASON");
+            if player_input < 1.0{
+	        player_input = ask_number("");
             }else{break;} 	
         }    
-        if player_input == 1{
+        if player_input == 1.0{
 	    return TurnChoice::Hunt
         }else{
 	    return TurnChoice::Continue
