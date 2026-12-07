@@ -5,7 +5,7 @@
 //! signature unless your team and instructor agree to change it.
 use std::time::{Duration, Instant};
 use crate::types::{GameState, TurnChoice};
-use crate::io::{read_line, ask, ask_number, fmt_num,};
+use crate::io::{read_line, ask_number, fmt_num,};
 use crate::rng::rnd;
 /// Shows the right turn menu (fort or no fort), settles a valid, affordable choice, flips
 /// `fort_available_next_turn`, and returns the choice.
@@ -49,7 +49,7 @@ pub fn turn_menu(state: &mut GameState) -> TurnChoice {
 /// Skeleton does nothing.
 pub fn fort_purchases(state: &mut GameState) {
     state.mileage-= 45.0;
-    let mut player_input: f64 = -10.0;
+    let mut player_input: f64;
     let mut repitition_count: i32;
     let resources = ["FOOD", "AMMUNITION", "CLOTHING", "MISC"]; 
     println!("ENTER WHAT YOU WISH TO SPEND ON THE FOLLOWING");
@@ -72,7 +72,7 @@ pub fn fort_purchases(state: &mut GameState) {
 		1 => state.bullets += player_input*(2.0/3.0)*50.0,
 		2 => state.clothing += player_input*(2.0/3.0) ,
 		3 => state.misc_supplies += player_input*(2.0/3.0),
-		_ => player_input = 0.0,
+		_ => {},
 	    };
         }
     }
